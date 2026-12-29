@@ -1,4 +1,4 @@
-const RELEASE='f68a0de3572a91e';
+const RELEASE='c7d19e1f88ae60d';
 const ROOT = self.registration.scope
 const PREFIX = 'cove-site:' + new URL(ROOT).pathname + ':'
 const CACHE = PREFIX + RELEASE
@@ -43,6 +43,13 @@ self.addEventListener('activate', (event) =>
   ),
 )
 self.addEventListener('fetch', (event) => {
+  if (
+    event.request.mode === 'navigate' &&
+    new URL(event.request.url).pathname === new URL('install/', self.registration.scope).pathname
+  ) {
+    event.respondWith(Response.redirect(new URL('?install=1', self.registration.scope).href, 302))
+    return
+  }
   if (event.request.method !== 'GET') return
   const path = pathFor(event.request)
   if (!files.some((f) => new URL(f, ROOT).href === path)) return

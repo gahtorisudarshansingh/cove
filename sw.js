@@ -1,4 +1,4 @@
-const RELEASE='c7d19e1f88ae60d';
+const RELEASE='25a6adb136f072b';
 const ROOT = self.registration.scope
 const PREFIX = 'cove-site:' + new URL(ROOT).pathname + ':'
 const CACHE = PREFIX + RELEASE
